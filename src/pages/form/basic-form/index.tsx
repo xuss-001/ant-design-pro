@@ -133,7 +133,7 @@ const BasicForm: FC<Record<string, any>> = () => {
             max={100}
             width="xs"
             fieldProps={{
-              formatter: (value) => `${value || 0}%`,
+              formatter: (value) => (value === undefined || value === null || value === '' ? '' : `${value}%`),
               parser: (value) => {
                 if (!value) return undefined;
                 return Number(value.replace('%', ''));

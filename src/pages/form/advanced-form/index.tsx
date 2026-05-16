@@ -38,7 +38,8 @@ const fieldLabels = {
   approver2: '责任人',
   dateRange2: '生效日期',
   type2: '任务类型',
-};
+} as const;
+type FieldLabelKey = keyof typeof fieldLabels;
 const tableData = [
   {
     key: '1',
@@ -72,7 +73,7 @@ const AdvancedForm: FC<Record<string, any>> = () => {
     if (!errors || errorCount === 0) {
       return null;
     }
-    const scrollToField = (fieldKey: string) => {
+    const scrollToField = (fieldKey: FieldLabelKey) => {
       const labelNode = document.querySelector(`label[for="${fieldKey}"]`);
       if (labelNode) {
         labelNode.scrollIntoView(true);
@@ -82,19 +83,7 @@ const AdvancedForm: FC<Record<string, any>> = () => {
       if (!err || err.errors.length === 0) {
         return null;
       }
-      const key = err.name[0] as
-        | 'name'
-        | 'url'
-        | 'owner'
-        | 'approver'
-        | 'dateRange'
-        | 'type'
-        | 'name2'
-        | 'url2'
-        | 'owner2'
-        | 'approver2'
-        | 'dateRange2'
-        | 'type2';
+      const key = err.name[0] as FieldLabelKey;
       return (
         <button
           key={key}
