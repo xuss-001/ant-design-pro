@@ -8,7 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Button, Card, Col, Flex, Form, List, Row, Select, Tag } from 'antd';
 import type { DefaultOptionType } from 'antd/es/select';
 import type { FC } from 'react';
-import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArticleListContent, StandardFormRow, TagSelect } from '@/components';
 import { categoryOptions } from '../../mock';
 import type { ListItemDataType } from './data.d';
@@ -53,7 +53,7 @@ const IconText: React.FC<{
 const Articles: FC = () => {
   const [form] = Form.useForm();
   const { styles } = useStyles();
-  const filtersRef = useRef<{
+  const [filters, setFilters] = useState<{
     category?: (string | number)[];
     owner?: string[];
   }>({});
@@ -64,9 +64,9 @@ const Articles: FC = () => {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ['search-articles', pageSize, filtersRef.current],
+    queryKey: ['search-articles', pageSize, filters],
     queryFn: () =>
-      queryFakeList({ count: pageSize, ...filtersRef.current }).then(
+      queryFakeList({ count: pageSize, ...filters }).then(
         (res) => res.data,
       ),
   });
@@ -75,9 +75,8 @@ const Articles: FC = () => {
     refetch();
   };
   const loadingMore = isFetching;
-  const reload = () => {
-    filtersRef.current = form.getFieldsValue();
-    refetch();
+  const reload = (values: any) => {
+    setFilters(values);
   };
 
   const list = data?.list || [];

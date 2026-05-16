@@ -17,7 +17,7 @@ import {
   Tooltip,
 } from 'antd';
 import type { FC } from 'react';
-import React from 'react';
+import React, { useState } from 'react';
 import { StandardFormRow, TagSelect } from '@/components';
 import { formatNumber } from '@/utils/format';
 import { categoryOptions } from '../../mock';
@@ -79,18 +79,20 @@ const CardInfo: React.FC<{
 };
 const Applications: FC<Record<string, any>> = () => {
   const { styles } = useStyles();
+  const [filters, setFilters] = useState<{
+    category?: (string | number)[];
+    author?: string;
+  }>({});
   const {
     data,
     isLoading: loading,
-    refetch,
   } = useQuery({
-    queryKey: ['search-applications'],
-    queryFn: () => queryFakeList({ count: 8 }).then((res) => res.data),
+    queryKey: ['search-applications', filters],
+    queryFn: () => queryFakeList({ count: 8, ...filters }).then((res) => res.data),
   });
 
   const run = (values: any) => {
-    console.log('form data', values);
-    refetch();
+    setFilters(values);
   };
 
   const list = data?.list || [];
