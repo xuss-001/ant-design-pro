@@ -34,17 +34,15 @@ const UpdateForm: React.FC<UpdateFormProps> = (props) => {
 
   const [open, setOpen] = useState(false);
 
-  const [messageApi, contextHolder] = message.useMessage();
-
   const { mutateAsync: run } = useMutation({
     mutationFn: updateRule,
     onSuccess: () => {
-      messageApi.success('Configuration is successful');
+      message.success('Configuration is successful');
       queryClient.invalidateQueries({ queryKey: ['rule'] });
       onOk?.();
     },
     onError: () => {
-      messageApi.error('Configuration failed, please try again!');
+      message.error('Configuration failed, please try again!');
     },
   });
 
@@ -66,7 +64,6 @@ const UpdateForm: React.FC<UpdateFormProps> = (props) => {
 
   return (
     <>
-      {contextHolder}
       {trigger
         ? cloneElement(trigger, {
             onClick: onOpen,

@@ -90,9 +90,6 @@ export const errorConfig: RequestConfig = {
     },
   },
 
-  // 请求拦截器
-  requestInterceptors: [],
-
   // 响应拦截器
   responseInterceptors: [],
 };
