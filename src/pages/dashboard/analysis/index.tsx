@@ -45,11 +45,11 @@ const Analysis: FC<AnalysisProps> = () => {
     if (!rangePickerValue) {
       return '';
     }
-    const value = getTimeDistance(type);
-    if (!value) {
+    if (rangePickerValue[0] === null || rangePickerValue[1] === null) {
       return '';
     }
-    if (!rangePickerValue[0] || !rangePickerValue[1]) {
+    const value = getTimeDistance(type);
+    if (!value || !value[0] || !value[1]) {
       return '';
     }
     if (
