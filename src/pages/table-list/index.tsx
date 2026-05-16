@@ -31,8 +31,6 @@ const TableList: React.FC = () => {
    * */
   const intl = useIntl();
 
-  const [messageApi, contextHolder] = message.useMessage();
-
   const { mutate: delRun, isPending: loading } = useMutation({
     mutationFn: removeRule,
     onSuccess: () => {
@@ -40,10 +38,10 @@ const TableList: React.FC = () => {
       actionRef.current?.reloadAndRest?.();
       queryClient.invalidateQueries({ queryKey: ['rule'] });
 
-      messageApi.success('Deleted successfully and will refresh soon');
+      message.success('Deleted successfully and will refresh soon');
     },
     onError: () => {
-      messageApi.error('Delete failed, please try again');
+      message.error('Delete failed, please try again');
     },
   });
 
@@ -227,7 +225,7 @@ const TableList: React.FC = () => {
   const handleRemove = useCallback(
     async (selectedRows: API.RuleListItem[]) => {
       if (!selectedRows?.length) {
-        messageApi.warning('请选择删除项');
+        message.warning('请选择删除项');
 
         return;
       }
@@ -238,12 +236,11 @@ const TableList: React.FC = () => {
         },
       });
     },
-    [delRun, messageApi.warning],
+    [delRun],
   );
 
   return (
     <PageContainer>
-      {contextHolder}
       <ProTable<API.RuleListItem, API.PageParams>
         headerTitle={intl.formatMessage({
           id: 'pages.searchTable.title',
