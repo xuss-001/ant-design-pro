@@ -1,11 +1,8 @@
 import { Area } from '@ant-design/plots';
 import { Statistic } from 'antd';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { fixedZero } from '../../analysis/utils/utils';
 import useStyles from './index.style';
-
-function fixedZero(val: number) {
-  return val * 1 < 10 ? `0${val}` : val;
-}
 function getActiveData() {
   const activeData = [];
   for (let i = 0; i < 24; i += 1) {

@@ -38,7 +38,7 @@ const Analysis: FC<AnalysisProps> = () => {
   const selectDate = (type: TimeType) => {
     setRangePickerValue(getTimeDistance(type));
   };
-  const handleRangePickerChange = (value: RangePickerValue) => {
+  const handleRangePickerChange: RangePickerProps['onChange'] = (value) => {
     setRangePickerValue(value);
   };
   const isActive = (type: TimeType) => {
