@@ -169,21 +169,17 @@ const UserInfo: React.FC<{ user: Partial<CurrentUser> }> = ({ user }) => {
         />
         {
           (
-            user.geographic || {
-              province: {
-                label: '',
-              },
+            user.geographic?.province || {
+              label: '',
             }
-          ).province.label
+          ).label
         }
         {
           (
-            user.geographic || {
-              city: {
-                label: '',
-              },
+            user.geographic?.city || {
+              label: '',
             }
-          ).city.label
+          ).label
         }
       </p>
     </div>

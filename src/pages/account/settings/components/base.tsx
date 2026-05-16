@@ -159,11 +159,11 @@ const BaseView: React.FC = () => {
                           },
                         ]}
                         disabled={!province}
-                        request={async () => {
-                          if (!province?.value) {
+                        request={async (params) => {
+                          if (!params?.key) {
                             return [];
                           }
-                          return queryCity(province.value || '').then(
+                          return queryCity(params.key || '').then(
                             ({ data }) => {
                               return data.map((item) => {
                                 return {
