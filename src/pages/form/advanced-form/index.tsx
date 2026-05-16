@@ -88,7 +88,13 @@ const AdvancedForm: FC<Record<string, any>> = () => {
         | 'owner'
         | 'approver'
         | 'dateRange'
-        | 'type';
+        | 'type'
+        | 'name2'
+        | 'url2'
+        | 'owner2'
+        | 'approver2'
+        | 'dateRange2'
+        | 'type2';
       return (
         <button
           key={key}
@@ -162,7 +168,7 @@ const AdvancedForm: FC<Record<string, any>> = () => {
       render: (_, record: TableFormDateType, _index, action) => {
         return [
           <a
-            key="eidit"
+            key="edit"
             href="#"
             onClick={(e) => {
               e.preventDefault();
