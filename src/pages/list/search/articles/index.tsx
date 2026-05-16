@@ -2,6 +2,7 @@ import {
   LikeOutlined,
   LoadingOutlined,
   MessageOutlined,
+  SearchOutlined,
   StarOutlined,
 } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
@@ -57,29 +58,42 @@ const Articles: FC = () => {
     category?: (string | number)[];
     owner?: string[];
   }>({});
+  const [page, setPage] = useState(1);
+  const [allList, setAllList] = useState<ListItemDataType[]>([]);
 
   const {
     data,
     isLoading: loading,
     isFetching,
-    refetch,
   } = useQuery({
-    queryKey: ['search-articles', pageSize, filters],
+    queryKey: ['search-articles', pageSize, filters, page],
     queryFn: () =>
-      queryFakeList({ count: pageSize, ...filters }).then(
+      queryFakeList({ count: pageSize, page, ...filters }).then(
         (res) => res.data,
       ),
   });
 
+  React.useEffect(() => {
+    if (data?.list) {
+      if (page === 1) {
+        setAllList(data.list);
+      } else {
+        setAllList((prev) => [...prev, ...data.list]);
+      }
+    }
+  }, [data, page]);
+
   const loadMore = () => {
-    refetch();
+    setPage((prev) => prev + 1);
   };
   const loadingMore = isFetching;
-  const reload = (values: any) => {
+  const handleSearch = () => {
+    const values = form.getFieldsValue();
     setFilters(values);
+    setPage(1);
   };
 
-  const list = data?.list || [];
+  const list = allList;
 
   const setOwner = () => {
     form.setFieldsValue({
@@ -150,7 +164,6 @@ const Articles: FC = () => {
           initialValues={{
             owner: ['wjh', 'zxx'],
           }}
-          onValuesChange={reload}
         >
           <StandardFormRow title="所属类目" block style={{ paddingBottom: 11 }}>
             <FormItem name="category">
@@ -196,7 +209,7 @@ const Articles: FC = () => {
               只看自己的
             </a>
           </StandardFormRow>
-          <StandardFormRow title="其它选项" grid last>
+          <StandardFormRow title="其它选项" grid>
             <Row gutter={16}>
               <Col xl={8} lg={10} md={12} sm={24} xs={24}>
                 <FormItem {...formItemLayout} label="活跃用户" name="user">
@@ -227,6 +240,13 @@ const Articles: FC = () => {
                 </FormItem>
               </Col>
             </Row>
+          </StandardFormRow>
+          <StandardFormRow last>
+            <FormItem>
+              <Button type="primary" htmlType="button" onClick={handleSearch} icon={<SearchOutlined />}>
+                查询
+              </Button>
+            </FormItem>
           </StandardFormRow>
         </Form>
       </Card>

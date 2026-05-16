@@ -2,11 +2,13 @@ import {
   DownloadOutlined,
   EditOutlined,
   EllipsisOutlined,
+  SearchOutlined,
   ShareAltOutlined,
 } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
 import {
   Avatar,
+  Button,
   Card,
   Col,
   Dropdown,
@@ -79,6 +81,7 @@ const CardInfo: React.FC<{
 };
 const Applications: FC<Record<string, any>> = () => {
   const { styles } = useStyles();
+  const [form] = Form.useForm();
   const [filters, setFilters] = useState<{
     category?: (string | number)[];
     author?: string;
@@ -91,7 +94,8 @@ const Applications: FC<Record<string, any>> = () => {
     queryFn: () => queryFakeList({ count: 8, ...filters }).then((res) => res.data),
   });
 
-  const run = (values: any) => {
+  const handleSearch = () => {
+    const values = form.getFieldsValue();
     setFilters(values);
   };
 
@@ -100,11 +104,7 @@ const Applications: FC<Record<string, any>> = () => {
   return (
     <div className={styles.filterCardList}>
       <Card variant="borderless">
-        <Form
-          onValuesChange={(_, values) => {
-            run(values);
-          }}
-        >
+        <Form form={form}>
           <StandardFormRow
             title="所属类目"
             block
@@ -129,7 +129,7 @@ const Applications: FC<Record<string, any>> = () => {
               </TagSelect>
             </Form.Item>
           </StandardFormRow>
-          <StandardFormRow title="其它选项" grid last>
+          <StandardFormRow title="其它选项" grid>
             <Row gutter={16}>
               <Col lg={8} md={10} sm={10} xs={24}>
                 <Form.Item {...formItemLayout} name="author" label="作者">
@@ -170,6 +170,13 @@ const Applications: FC<Record<string, any>> = () => {
                 </Form.Item>
               </Col>
             </Row>
+          </StandardFormRow>
+          <StandardFormRow last>
+            <Form.Item>
+              <Button type="primary" htmlType="button" onClick={handleSearch} icon={<SearchOutlined />}>
+                查询
+              </Button>
+            </Form.Item>
           </StandardFormRow>
         </Form>
       </Card>
